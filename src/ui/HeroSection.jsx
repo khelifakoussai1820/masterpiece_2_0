@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeroCountdown from "@/components/HeroCountdown";
 
 function HeroSection() {
   return (
@@ -9,6 +10,8 @@ function HeroSection() {
         fill
         className="object-cover"
       />
+
+      <HeroCountdown />
     </div>
   );
 }
