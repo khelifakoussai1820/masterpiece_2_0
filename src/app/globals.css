@@ -10,6 +10,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
+  --font-bodoni-moda: var(--font-bodoni-moda);
+  --font-cormorant-garamond: var(--font-cormorant-garamond);
+  --font-sora: var(--font-sora);
 }
 
 @media (prefers-color-scheme: dark) {
