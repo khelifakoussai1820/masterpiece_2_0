@@ -26,19 +26,19 @@ const poppins = Poppins({
 });
 
 const bodoniModa = Bodoni_Moda({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-bodoni-moda",
   subsets: ["latin"],
 });
 
 const cormorantGaramond = Cormorant_Garamond({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-cormant-garamond",
   subsets: ["latin"],
 });
 
 const sora = Sora({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   variable: "--font-sora",
   subsets: ["latin"],
 });
