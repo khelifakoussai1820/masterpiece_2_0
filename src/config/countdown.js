@@ -1,0 +1,1 @@
+export const COUNTDOWN_TARGET = "2027-12-21T19:36:00+01:00";

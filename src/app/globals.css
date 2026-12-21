@@ -81,3 +81,59 @@
     transform: translateY(0);
   }
 }
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.memory-photo {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background-image:
+    linear-gradient(rgba(156, 38, 140, 0.12), rgba(156, 38, 140, 0.12)),
+    url("/static/background_herosection1.jpeg");
+  background-size: cover;
+  box-shadow: 0 0 20px rgba(156, 38, 140, 0.24);
+}
+
+.memory-left,
+.memory-right {
+  animation: memory-arrive 1.2s ease-out both;
+}
+
+.memory-left {
+  animation-delay: 0.15s;
+}
+
+.memory-right {
+  animation-delay: 0.3s;
+}
+
+.memory-bottom {
+  animation: memory-arrive 1.2s 0.45s ease-out both;
+}
+
+@keyframes memory-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

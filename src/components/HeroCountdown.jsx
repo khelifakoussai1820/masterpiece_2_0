@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { COUNTDOWN_TARGET } from "@/config/countdown";
 
 const Countdown = dynamic(() => import("react-countdown"), { ssr: false });
 
-const targetDate = new Date("2027-05-31T00:00:00+01:00");
+const targetDate = new Date(COUNTDOWN_TARGET);
 
 function HeroCountdown() {
   return (
