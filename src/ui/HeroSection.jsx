@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { COUNTDOWN_TARGET } from "@/config/countdown";
+import CountdownDisplay from "@/ui/hero/CountdownDisplay";
+import HeroLoader from "@/ui/hero/HeroLoader";
+import HeroReveal from "@/ui/hero/HeroReveal";
 
 const birthday = new Date(COUNTDOWN_TARGET).getTime();
 
@@ -50,13 +53,13 @@ export default function HeroSection() {
 
     const blackoutTimer = window.setTimeout(() => {
       setScene("blackout");
-    }, 2650);
+    }, 1500);
     const revealTimer = window.setTimeout(() => {
       setScene("reveal");
       setMessageStage(1);
-    }, 4650);
-    const secondMessageTimer = window.setTimeout(() => setMessageStage(2), 6400);
-    const scrollCueTimer = window.setTimeout(() => setMessageStage(3), 7600);
+    }, 6000);
+    const secondMessageTimer = window.setTimeout(() => setMessageStage(2), 7750);
+    const scrollCueTimer = window.setTimeout(() => setMessageStage(3), 8950);
 
     return () => {
       window.clearTimeout(blackoutTimer);
@@ -100,6 +103,7 @@ export default function HeroSection() {
 
   return (
     <main className="relative isolate h-svh min-h-[520px] w-full overflow-hidden bg-[#1d1026] text-[#fff8f0] font-sora">
+      {scene === "first" && <>
       {loading && (
         <div className={`absolute inset-0 z-20 grid place-items-center bg-[#1d1026] px-8 text-[#fff8f0] transition-opacity duration-700 ease-in-out ${loaderVisible ? "opacity-100" : "pointer-events-none opacity-0"}`} role="status" aria-label={`Chargement ${Math.round(progress)} %`}>
           <div className="w-full max-w-xs text-center">
@@ -172,11 +176,23 @@ export default function HeroSection() {
           Every section brings you closer to something special
         </p>
       </footer>
+      </>}
 
       {scene === "blackout" && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-black px-8 text-center animate-[scene-in_.8s_ease-out_both]">
-          <p className="max-w-4xl font-cormorant-garamond text-[clamp(2rem,5.2vw,4.6rem)] font-medium leading-[1.16] tracking-[0.015em] text-white [text-shadow:0_0_8px_rgba(255,255,255,0.48),0_0_25px_rgba(156,38,140,0.45)]">
-            You have been waiting for long time, and now the wait is over
+          <p className="max-w-4xl font-cormorant-garamond text-[clamp(2rem,5.2vw,4.6rem)] font-medium leading-[1.16] tracking-[0.015em] text-white [text-shadow:0_0_8px_rgba(255,255,255,0.48),0_0_25px_rgba(156,38,140,0.45)]" aria-label="You have been waiting for long time, and now the wait is over">
+            <span className="sr-only">You have been waiting for long time, and now the wait is over</span>
+            <span aria-hidden="true">
+              {"You have been waiting for long time, and now the wait is over".split("").map((letter, index) => (
+                <span
+                  className="inline-block animate-[blackout-letter-in_.45s_cubic-bezier(.2,.7,.2,1)_both]"
+                  key={`${letter}-${index}`}
+                  style={{ animationDelay: `${index * 0.045}s` }}
+                >
+                  {letter === " " ? "\u00a0" : letter}
+                </span>
+              ))}
+            </span>
           </p>
         </div>
       )}
