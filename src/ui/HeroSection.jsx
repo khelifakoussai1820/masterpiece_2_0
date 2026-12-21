@@ -29,19 +29,24 @@ export default function HeroSection() {
     minutes: 0,
     seconds: 0,
   });
+  const [countdownComplete, setCountdownComplete] = useState(false);
 
   useEffect(() => {
-    const updateTime = () => setTime(getTimeLeft());
-    const initialUpdate = window.setTimeout(updateTime, 0);
-    const interval = window.setInterval(() => setTime(getTimeLeft()), 1000);
+    const updateTime = () => {
+      const remaining = birthday - Date.now();
+      setTime(getTimeLeft());
+      if (remaining <= 0) setCountdownComplete(true);
+    };
+
+    updateTime();
+    const interval = window.setInterval(updateTime, 1000);
     return () => {
-      window.clearTimeout(initialUpdate);
       window.clearInterval(interval);
     };
   }, []);
 
   useEffect(() => {
-    if (!heroReady) return;
+    if (!heroReady || !countdownComplete) return;
 
     const blackoutTimer = window.setTimeout(() => {
       setScene("blackout");
@@ -59,7 +64,7 @@ export default function HeroSection() {
       window.clearTimeout(secondMessageTimer);
       window.clearTimeout(scrollCueTimer);
     };
-  }, [heroReady]);
+  }, [heroReady, countdownComplete]);
 
   useEffect(() => {
     const duration = 2000;
