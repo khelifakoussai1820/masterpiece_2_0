@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--next-font-poppins);
+  --font-bodoni-moda: var(--next-font-bodoni-moda);
+  --font-cormorant-garamond: var(--next-font-cormorant-garamond);
+  --font-sora: var(--next-font-sora);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes mark-top-tr {
+  0% {
+    opacity: 0;
+    top: calc(50% - 22px);
+    left: calc(50% + 12px);
+  }
+  8%, 64% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.9;
+    top: clamp(38px, 9vh, 94px);
+    left: calc(100% - clamp(38px, 7vw, 92px));
+  }
+}
+
+@keyframes mark-bottom-bl {
+  0% {
+    opacity: 0;
+    top: calc(50% + 22px);
+    left: calc(50% - 12px);
+  }
+  8%, 64% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.9;
+    top: calc(100% - clamp(40px, 9vh, 96px));
+    left: clamp(38px, 7vw, 92px);
+  }
+}
+
+@keyframes countdown-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes image-arrive {
+  from {
+    opacity: 0.72;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes copy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blackout-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.memory-photo {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background-image:
+    linear-gradient(rgba(156, 38, 140, 0.12), rgba(156, 38, 140, 0.12)),
+    url("/static/background_herosection1.jpeg");
+  background-size: cover;
+  box-shadow: 0 0 20px rgba(156, 38, 140, 0.24);
+}
+
+.memory-left,
+.memory-right {
+  animation: memory-arrive 1.2s ease-out both;
+}
+
+.memory-left {
+  animation-delay: 0.15s;
+}
+
+.memory-right {
+  animation-delay: 0.3s;
+}
+
+.memory-bottom {
+  animation: memory-arrive 1.2s 0.45s ease-out both;
+}
+
+@keyframes memory-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
