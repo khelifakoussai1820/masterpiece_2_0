@@ -184,23 +184,6 @@ export default function HeroSection() {
       {scene === "reveal" && (
         <div className="absolute inset-0 z-30 overflow-hidden bg-[radial-gradient(ellipse_at_50%_43%,#9C268C_0%,#9C268C_38%,#E10949_100%)] text-white animate-[scene-in_1.1s_ease-out_both]">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_22%,#9C268C_92%)]" aria-hidden="true" />
-          <div className="absolute inset-[clamp(22px,5vw,76px)]" aria-hidden="true">
-            <div className="absolute inset-x-0 top-0 flex h-full justify-between gap-[clamp(8px,1.4vw,20px)]">
-              {[0, 1].map((side) => (
-                <div className="flex h-full w-[clamp(54px,12vw,190px)] flex-col gap-[clamp(8px,1.4vw,20px)]" key={side}>
-                  {[0, 1, 2].map((tile) => (
-                    <div className={`memory-photo min-h-0 flex-1 ${side === 0 ? "memory-left" : "memory-right"}`} key={tile} style={{ backgroundPosition: `${20 + tile * 26}% ${18 + side * 30}%` }} />
-                  ))}
-                </div>
-              ))}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex h-[clamp(66px,17vh,180px)] gap-[clamp(8px,1.4vw,20px)]">
-              {[0, 1, 2, 3, 4].map((tile) => (
-                <div className="memory-photo min-w-0 flex-1 memory-bottom" key={tile} style={{ backgroundPosition: `${tile * 22}% ${55 - tile * 8}%` }} />
-              ))}
-            </div>
-          </div>
-
           <div className="absolute inset-x-[12%] top-[39%] z-[1] flex -translate-y-1/2 flex-col items-center text-center">
             <h1 className={`m-0 max-w-[88vw] font-cormorant-garamond text-[clamp(2.8rem,6vw,5.5rem)] font-semibold leading-none tracking-[0.075em] text-[#EED417] [text-shadow:0_2px_22px_rgba(156,38,140,0.35)] transition-all duration-[1400ms] ease-[cubic-bezier(.2,.72,.2,1)] ${messageStage >= 2 ? "-translate-y-[clamp(70px,13vh,150px)] scale-[.72]" : "translate-y-0 scale-100"}`}>
               ONE DAY FOR ETERNITY
