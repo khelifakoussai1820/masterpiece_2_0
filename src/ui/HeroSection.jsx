@@ -19,7 +19,7 @@ function getTimeLeft() {
   };
 }
 
-export default function HeroSection() {
+export default function HeroSection({ onCountdownComplete }) {
   const [loading, setLoading] = useState(true);
   const [loaderVisible, setLoaderVisible] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
@@ -46,7 +46,11 @@ export default function HeroSection() {
     return () => {
       window.clearInterval(interval);
     };
-  }, []);
+  }, [onCountdownComplete]);
+
+  useEffect(() => {
+    if (countdownComplete) onCountdownComplete?.();
+  }, [countdownComplete, onCountdownComplete]);
 
   useEffect(() => {
     if (!heroReady || !countdownComplete) return;
