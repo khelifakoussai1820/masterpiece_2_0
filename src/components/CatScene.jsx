@@ -33,7 +33,7 @@ function CatModel({ color, index, count }) {
     const bounds = new Box3().setFromObject(scene);
     const size = bounds.getSize(new Vector3());
     const center = bounds.getCenter(new Vector3());
-    const scale = size.y > 0 ? 2.2 / size.y : 1;
+    const scale = size.y > 0 ? 2.6 / size.y : 1;
 
     return {
       scene,
@@ -81,7 +81,7 @@ function CatModel({ color, index, count }) {
 
 export default function CatScene() {
   return (
-    <section className="relative h-screen min-h-[100svh] w-full overflow-hidden bg-[#fff8ef]">
+    <div className="relative h-[55vh] min-h-[360px] w-full overflow-hidden bg-transparent">
       <Canvas camera={{ position: [0, 0.8, 6], fov: 35 }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[3, 5, 3]} intensity={2} />
@@ -89,7 +89,7 @@ export default function CatScene() {
           <CatModel key={`${color}-${index}`} color={color} index={index} count={CAT_COLORS.length} />
         ))}
       </Canvas>
-    </section>
+    </div>
   );
 }
 
