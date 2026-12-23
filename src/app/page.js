@@ -44,7 +44,6 @@ export default function Home() {
         zIndex: 2,
         position: "relative",
       });
-
       ScrollTrigger.create({
         trigger: hero,
         start: "top top",
@@ -53,6 +52,7 @@ export default function Home() {
         pinSpacing: false,
         invalidateOnRefresh: true,
       });
+
     });
 
     return () => context.revert();
